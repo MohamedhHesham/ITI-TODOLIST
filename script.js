@@ -38,3 +38,28 @@ if (event.target.classList.contains('edit-btn')) {
 }
 
 });
+document.getElementById('filterSelect').addEventListener('change', function() {
+    let filter = this.value;
+    let allTasks = document.querySelectorAll('.todo-text');
+    if (filter === 'all') {
+      for(let target of allTasks) {
+        target.parentElement.classList.remove('hidden');
+      }
+    } else if (filter === 'completed') {
+      for(let target of allTasks) {
+        if (target.classList.contains('completed')) {
+          target.parentElement.classList.remove('hidden');
+        } else {
+          target.parentElement.classList.add('hidden');
+        }
+      }
+    } else if (filter === 'pending') {
+      for(let target of allTasks) {
+        if(target.classList.contains('completed')) {
+          target.parentElement.classList.add('hidden');
+        }
+        else {
+          target.parentElement.classList.remove('hidden');
+        }
+      }}
+});
